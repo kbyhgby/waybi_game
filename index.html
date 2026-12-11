@@ -216,7 +216,7 @@
     <div class="foods" id="food-list">
       <button class="food" type="button" aria-label="쿠키" data-food="🍪" data-hunger="10" data-dialogue="맛있어~">🍪</button>
       <button class="food" type="button" aria-label="케이크" data-food="🍰" data-hunger="20" data-dialogue="더 줘!">🍰</button>
-      <button class="food" type="button" aria-label="산타" data-food="🎅" data-hunger="0" data-dialogue="이게 뭐야?" data-dislike="true">🎅</button>
+      <button class="food" type="button" aria-label="산타" data-food="🎅" data-hunger="-10" data-dialogue="이게 뭐야?" data-dislike="true">🎅</button>
       <button class="food" type="button" aria-label="치킨" data-food="🍗" data-hunger="50" data-dialogue="최고야!">🍗</button>
       <button class="food" type="button" aria-label="코코아" data-food="☕" data-hunger="10" data-dialogue="따뜻해~">☕</button>
       <button class="food" type="button" aria-label="사탕" data-food="🍭" data-hunger="10" data-dialogue="달아~">🍭</button>
@@ -328,9 +328,9 @@
   function startEating(foodInfo) {
     if (isExercising || hunger >= 100 || !foodInfo) return;
 
-    // 음식마다 지정된 포만감만큼 증가합니다. 산타는 0%입니다.
+    // 음식마다 지정된 포만감만큼 변합니다. 산타는 포만감을 10% 감소시킵니다.
     foodCount++;
-    hunger = Math.min(100, hunger + foodInfo.hunger);
+    hunger = Math.max(0, Math.min(100, hunger + foodInfo.hunger));
     updateStatus();
 
     // 음식별 표정과 대사
